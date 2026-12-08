@@ -79,7 +79,7 @@ function demoLeads(): Lead[] {
         budget: "20l-plus",
       },
       {
-        name: "Demo: Priya Sharma",
+        name: "Priya Sharma (demo)",
         email: "priya@example-logistics.in",
         company: "Example Logistics",
         phone: "+91 90000 00001",
@@ -100,7 +100,7 @@ function demoLeads(): Lead[] {
         budget: "3-8l",
       },
       {
-        name: "Demo: Arjun Mehta",
+        name: "Arjun Mehta (demo)",
         email: "arjun.clinic@gmail.com",
         company: "City Care Clinic",
         notes: "Automate appointment booking on WhatsApp.",
@@ -119,7 +119,7 @@ function demoLeads(): Lead[] {
         timeline: "flexible",
         budget: "under-3l",
       },
-      { name: "Demo: Neha Gupta", email: "neha.g@yahoo.com" },
+      { name: "Neha Gupta (demo)", email: "neha.g@yahoo.com" },
       { id: "demo-web", createdAt: hoursAgo(50) },
     ),
   ];
