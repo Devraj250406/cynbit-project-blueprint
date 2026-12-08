@@ -3,7 +3,7 @@
 > Instant project scoping for [cynbit.in/contact](https://cynbit.in/contact): visitors get a personalised
 > blueprint in two minutes, and Cynbit gets a structured, scored lead.
 
-**GitHub repository:** [github.com/Devraj250406/cynbit-project-blueprint](https://github.com/Devraj250406/cynbit-project-blueprint) · **Live demo:** Deployment link will be added after publishing · **Technical report:** [docs/TECHNICAL_REPORT.md](docs/TECHNICAL_REPORT.md)
+**GitHub repository:** [github.com/Devraj250406/cynbit-project-blueprint](https://github.com/Devraj250406/cynbit-project-blueprint) · **Live demo:** [cynbit-two.vercel.app](https://cynbit-two.vercel.app) · **Technical report:** [docs/TECHNICAL_REPORT.md](docs/TECHNICAL_REPORT.md)
 
 Built as the practical assessment for Cynbit’s **Full Stack Developer Intern** role.
 

@@ -2,7 +2,7 @@
 
 **Role:** Full Stack Developer Intern: practical assessment
 **Deliverable:** working prototype · source repository · this report
-**Repository:** [github.com/Devraj250406/cynbit-project-blueprint](https://github.com/Devraj250406/cynbit-project-blueprint) · **Live demo:** Deployment link will be added after publishing
+**Repository:** [github.com/Devraj250406/cynbit-project-blueprint](https://github.com/Devraj250406/cynbit-project-blueprint) · **Live demo:** [cynbit-two.vercel.app](https://cynbit-two.vercel.app)
 
 ---
 
