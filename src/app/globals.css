@@ -16,8 +16,8 @@
   --color-warm: #b45309;
   --color-cold: #475569;
 
-  --font-sans: var(--font-manrope), system-ui, sans-serif;
-  --font-display: var(--font-jakarta), system-ui, sans-serif;
+  --font-sans: "Manrope", "Avenir Next", system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Avenir Next", system-ui, sans-serif;
 
   --radius-card: 28px;
 }
