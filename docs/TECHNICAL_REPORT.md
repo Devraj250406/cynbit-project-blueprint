@@ -2,7 +2,7 @@
 
 **Role:** Full Stack Developer Intern: practical assessment
 **Deliverable:** working prototype · source repository · this report
-**Live demo:** _add your deployed URL here_ · **Repository:** _add your GitHub URL here_
+**Repository:** [github.com/Devraj250406/cynbit-project-blueprint](https://github.com/Devraj250406/cynbit-project-blueprint) · **Live demo:** Deployment link will be added after publishing
 
 ---
 

@@ -3,7 +3,7 @@
 > Instant project scoping for [cynbit.in/contact](https://cynbit.in/contact): visitors get a personalised
 > blueprint in two minutes, and Cynbit gets a structured, scored lead.
 
-**Live demo:** _add your deployed URL here_ · **Technical report:** [docs/TECHNICAL_REPORT.md](docs/TECHNICAL_REPORT.md)
+**GitHub repository:** [github.com/Devraj250406/cynbit-project-blueprint](https://github.com/Devraj250406/cynbit-project-blueprint) · **Live demo:** Deployment link will be added after publishing · **Technical report:** [docs/TECHNICAL_REPORT.md](docs/TECHNICAL_REPORT.md)
 
 Built as the practical assessment for Cynbit’s **Full Stack Developer Intern** role.
 
@@ -56,7 +56,7 @@ Copy `.env.example` to `.env.local`. All are optional.
 | Variable | Purpose |
 |---|---|
 | `DATABASE_URL` | Postgres connection string (Neon, Supabase, Vercel Postgres). The `leads` table is created automatically; DDL in [`db/schema.sql`](db/schema.sql). |
-| `ADMIN_PASSWORD` | Protects `/admin` and the admin APIs. If unset, the dashboard runs in open demo mode. |
+| `ADMIN_PASSWORD` | Protects `/admin` and the admin APIs. Required for admin access in production; unset passwords only enable demo mode locally. |
 | `LEAD_WEBHOOK_URL` | Slack/Discord incoming webhook for new-lead alerts. |
 
 ## Deploy (Vercel)
