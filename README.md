@@ -1,36 +1,97 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Cynbit Project Blueprint
 
-## Getting Started
+> Instant project scoping for [cynbit.in/contact](https://cynbit.in/contact): visitors get a personalised
+> blueprint in two minutes, and Cynbit gets a structured, scored lead.
 
-First, run the development server:
+**Live demo:** _add your deployed URL here_ · **Technical report:** [docs/TECHNICAL_REPORT.md](docs/TECHNICAL_REPORT.md)
+
+Built as the practical assessment for Cynbit’s **Full Stack Developer Intern** role.
+
+## The problem
+
+Cynbit’s contact page promises to _“prepare a tailored strategic overview before we connect”_, but it only offers a
+free-text message box and a 24-hour wait. Visitors leave without knowing whether their project is feasible, how long
+it takes or what it costs. Sales receives unstructured, unprioritised emails.
+
+## The improvement
+
+| | |
+|---|---|
+| **Guided wizard** (`/blueprint`) | Five quick steps: project type, capabilities and integrations, scale and data sensitivity, timeline and budget, contact details. |
+| **Live preview** | Timeline, team size, complexity and stack recalculate on every answer. The budget range unlocks with the full blueprint. |
+| **Blueprint report** | Timeline, ₹ budget range (≈ USD), team, complexity, roadmap on Cynbit’s six-stage lifecycle, stack, risks, an **automatic MVP / phase-2 split** when the budget is short, and the most relevant **Cynbit case studies**. It can be shared by link, saved as PDF, or used to book a call. |
+| **Sales dashboard** (`/admin`) | Leads scored 0–100 (hot/warm/cold) with a visible breakdown, pipeline value, search, filters, status pipeline and CSV export. |
+| **Instant alerts** | Optional Slack/Discord webhook for every new lead. |
+
+## Tech stack
+
+Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · zod · Postgres (`postgres` driver, JSONB) ·
+Vitest · Vercel
+
+The estimation engine (`src/lib/blueprint/estimate.ts`) is a **pure, isomorphic function**. The browser uses it for the
+live preview, and the server re-runs it as the authoritative result, so the client can never tamper with the numbers.
+Every weight and rate lives in [`src/lib/blueprint/catalog.ts`](src/lib/blueprint/catalog.ts).
+
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+With no environment variables the app uses an **in-memory store seeded with demo leads**, and `/admin` is open in
+demo mode.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Script | |
+|---|---|
+| `npm run dev` | Dev server |
+| `npm test` | Unit tests (Vitest) |
+| `npm run lint` / `npm run typecheck` | ESLint / TypeScript |
+| `npm run build && npm start` | Production build |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Environment variables
 
-## Learn More
+Copy `.env.example` to `.env.local`. All are optional.
 
-To learn more about Next.js, take a look at the following resources:
+| Variable | Purpose |
+|---|---|
+| `DATABASE_URL` | Postgres connection string (Neon, Supabase, Vercel Postgres). The `leads` table is created automatically; DDL in [`db/schema.sql`](db/schema.sql). |
+| `ADMIN_PASSWORD` | Protects `/admin` and the admin APIs. If unset, the dashboard runs in open demo mode. |
+| `LEAD_WEBHOOK_URL` | Slack/Discord incoming webhook for new-lead alerts. |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploy (Vercel)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Push this repository to GitHub.
+2. In Vercel: **Add New → Project → Import** the repository (framework is detected automatically).
+3. Optional: **Storage → Create → Neon Postgres** and connect it to the project (sets `DATABASE_URL`), and add
+   `ADMIN_PASSWORD`.
+4. Deploy.
 
-## Deploy on Vercel
+## Project structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+src/
+  app/
+    page.tsx                  # overview of the improvement
+    blueprint/page.tsx        # wizard
+    blueprint/[id]/page.tsx   # shareable report (noindex, first name only)
+    admin/                    # dashboard + login
+    api/leads/…               # create, list, update status, CSV export
+    api/admin/login           # session cookie
+  components/blueprint/       # wizard, controls, live preview, report, actions
+  components/admin/           # dashboard
+  lib/blueprint/              # catalog, zod schema, estimation engine, formatting (+ tests)
+  lib/leads/                  # scoring, LeadStore (Postgres / memory), webhook (+ tests)
+docs/TECHNICAL_REPORT.md      # problem, stack choices, implementation, results
+db/schema.sql
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Security notes
+
+Zod validation on every request · server-side recomputation · honeypot + per-IP rate limiting · constant-time password
+check with a hashed `httpOnly` session cookie · CSV formula-injection protection · `noindex` shared reports exposing only
+the first name.
+
+---
+
+Estimates are **indicative** and use illustrative rates. Calibrate `catalog.ts` with real project data before going live.
