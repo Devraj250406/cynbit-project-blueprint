@@ -1,5 +1,6 @@
 import { NextResponse, after } from "next/server";
 import { leadRequestSchema } from "@/lib/blueprint/schema";
+import { createShareId } from "@/lib/blueprint/share";
 import { isAdmin } from "@/lib/auth";
 import { buildLead } from "@/lib/leads/memory-store";
 import { notifyNewLead } from "@/lib/leads/notify";
@@ -29,10 +30,11 @@ export async function POST(request: Request) {
 
   const { input, contact } = parsed.data;
   const lead = buildLead(input, contact);
+  const shareId = createShareId(input, contact.name);
 
   // Honeypot filled in: pretend success, store nothing.
   if (contact.website) {
-    return NextResponse.json({ id: lead.id, blueprint: lead.blueprint, stored: false }, { status: 201 });
+    return NextResponse.json({ id: shareId, blueprint: lead.blueprint, stored: false }, { status: 201 });
   }
 
   try {
@@ -45,7 +47,7 @@ export async function POST(request: Request) {
   const origin = new URL(request.url).origin;
   after(() => notifyNewLead(lead, origin));
 
-  return NextResponse.json({ id: lead.id, blueprint: lead.blueprint, stored: true }, { status: 201 });
+  return NextResponse.json({ id: shareId, blueprint: lead.blueprint, stored: true }, { status: 201 });
 }
 
 /** Admin: list leads. */

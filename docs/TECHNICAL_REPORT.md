@@ -12,7 +12,7 @@ I reviewed cynbit.in as a prospective client and as a developer. The biggest gap
 
 **Project Blueprint** replaces that blank box with a two-minute guided scoping flow. The visitor gets an **instant, shareable project blueprint**: timeline, team, tech stack, delivery phases mapped to Cynbit’s own six-stage lifecycle, risks, an indicative budget range and relevant Cynbit case studies. Cynbit gets a **structured, scored lead** in a sales dashboard instead of an unstructured email.
 
-It is a full-stack Next.js 15 + TypeScript application with a pure estimation engine shared by browser and server, a zod-validated API, pluggable Postgres/in-memory storage, a lead-scoring model and an authenticated admin dashboard. It has 18 unit tests and passes lint and the production build.
+It is a full-stack Next.js 15 + TypeScript application with a pure estimation engine shared by browser and server, a zod-validated API, pluggable Postgres/in-memory storage, a lead-scoring model and an authenticated admin dashboard. It has 20 unit tests and passes lint, type checking and the production build.
 
 ---
 
@@ -105,7 +105,7 @@ flowchart LR
     S -.->|"after()"| WH["Slack / Discord webhook"]
     ADM["/admin, /api/leads/:id, /api/leads/export"] --> AUTH{"admin cookie"} --> ST
   end
-  ST --> SH["/blueprint/:id shared report"]
+  API --> SH["/blueprint/:id self-contained share token"]
 ```
 
 ```
@@ -170,6 +170,7 @@ Tiers: **hot ≥ 70**, **warm ≥ 45**, **cold** otherwise.
 ### 7.3 API and data
 
 - `POST /api/leads`: validate (zod) → **recompute the blueprint server-side** (never trust client numbers) → score → store → respond. The webhook runs in `after()`, so it never delays or fails the response.
+- The response includes a self-contained share token built from validated project scope and the visitor’s first name. The report page validates that token and recomputes the estimate, so the link works across serverless instances without storing contact details in the URL.
 - `GET /api/leads`, `PATCH /api/leads/:id`, `GET /api/leads/export`: admin only.
 - Postgres table `leads` (see `db/schema.sql`) has indexed columns for status, score, tier and estimate, plus a `JSONB` payload. The table is created automatically on first use.
 
@@ -179,7 +180,7 @@ Tiers: **hot ≥ 70**, **warm ≥ 45**, **cold** otherwise.
 - **Honeypot** field plus a **per-IP rate limit** (5 submissions/min, 10 login attempts/min).
 - Admin session: `ADMIN_PASSWORD` is compared in **constant time**. The cookie stores a SHA-256 derivative, never the password, and is `httpOnly`, `SameSite=Lax` and `Secure` in production.
 - CSV export neutralises **spreadsheet formula injection** (`=`, `+`, `-`, `@`).
-- Shared blueprint pages show only the visitor’s first name, use unguessable UUID links, and are marked `noindex`.
+- Shared blueprint links contain project scope and the visitor’s first name, but no contact details. Anyone with a link can view that project information; the page is marked `noindex`.
 - No secrets in the client bundle; `server-only` guards server modules.
 
 ### 7.5 Accessibility and UX
@@ -199,7 +200,7 @@ Tiers: **hot ≥ 70**, **warm ≥ 45**, **cold** otherwise.
 
 | Check | Result |
 |---|---|
-| Unit tests (`npm test`) | **18 / 18 passing**: effort model, ranges, team bounds, urgency premium, budget fit, MVP split, case-study matching, stack de-duplication, schema cross-field rules, ₹ formatting, scoring tiers, store ordering/status updates |
+| Unit tests (`npm test`) | **20 / 20 passing**: effort model, ranges, team bounds, urgency premium, budget fit, MVP split, case-study matching, stack de-duplication, schema cross-field rules, ₹ formatting, scoring tiers, store ordering/status updates, share-token validation |
 | Type check + ESLint | Clean |
 | Production build | Passes. `/blueprint` first load is **140 kB JS**; the home page is static (106 kB) |
 | End-to-end, manual in a browser | Wizard validation, live preview, submission, report, share link (200), unknown link (404), invalid payload (**422**), invalid status (**422**), status update persisted, CSV export, phone layout at 375px |

@@ -74,7 +74,7 @@ src/
   app/
     page.tsx                  # overview of the improvement
     blueprint/page.tsx        # wizard
-    blueprint/[id]/page.tsx   # shareable report (noindex, first name only)
+    blueprint/[id]/page.tsx   # validated share token report (noindex, no contact details)
     admin/                    # dashboard + login
     api/leads/…               # create, list, update status, CSV export
     api/admin/login           # session cookie
@@ -89,8 +89,8 @@ db/schema.sql
 ## Security notes
 
 Zod validation on every request · server-side recomputation · honeypot + per-IP rate limiting · constant-time password
-check with a hashed `httpOnly` session cookie · CSV formula-injection protection · `noindex` shared reports exposing only
-the first name.
+check with a hashed `httpOnly` session cookie · CSV formula-injection protection · `noindex` share links containing only
+validated project scope and the visitor’s first name (never contact details).
 
 ---
 

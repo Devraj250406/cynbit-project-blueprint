@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BlueprintReport } from "@/components/blueprint/blueprint-report";
 import { ReportActions } from "@/components/blueprint/report-actions";
-import { getLeadStore } from "@/lib/leads/store";
+import { readSharedReport } from "@/lib/blueprint/share";
 
 export const dynamic = "force-dynamic";
 
@@ -15,13 +15,13 @@ export const metadata: Metadata = {
 /** Shareable read-only blueprint. Only the first name is shown, never contact details. */
 export default async function SharedBlueprintPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const lead = await getLeadStore().get(id);
-  if (!lead) notFound();
+  const report = readSharedReport(id);
+  if (!report) notFound();
 
   return (
     <div className="mx-auto max-w-4xl space-y-5 px-4 py-10 sm:px-6">
-      <ReportActions id={lead.id} />
-      <BlueprintReport input={lead.input} blueprint={lead.blueprint} greetingName={lead.contact.name.split(" ")[0]} />
+      <ReportActions id={id} />
+      <BlueprintReport input={report.input} blueprint={report.blueprint} greetingName={report.firstName} />
       <p className="no-print text-sm text-muted">
         Want a blueprint for a different project?{" "}
         <Link href="/blueprint" className="font-semibold text-brand hover:underline">
